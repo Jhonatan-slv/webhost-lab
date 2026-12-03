@@ -4,6 +4,8 @@ Laboratório de **implantação segura de um servidor web** em máquina virtual:
 
 Projeto final da disciplina **Server and Data Center Administration** do curso de Engenharia da Computação da **UniFECAF – Taboão da Serra** (2026). Cliente simulado: *WebCore Solutions*.
 
+> 🚧 **Status: em andamento.** Arquitetura, scripts e documentação prontos; a montagem da VM e os testes estão sendo feitos agora.
+
 ![Windows Server](https://img.shields.io/badge/Windows%20Server%202022-0078D6?style=flat-square&logo=windows&logoColor=white)
 ![Hyper-V](https://img.shields.io/badge/Hyper--V-5E5E5E?style=flat-square)
 ![IIS](https://img.shields.io/badge/IIS-0078D4?style=flat-square)
@@ -60,7 +62,7 @@ flowchart LR
 - Permissões NTFS com menor privilégio: `IIS_IUSRS` e `IUSR` só com leitura e execução
 - Site publicado fora de `C:\inetpub\wwwroot`, com o *Default Web Site* parado
 - MySQL com `bind-address=127.0.0.1`
-- Backups do site (`robocopy`) e do banco (`mysqldump`), validados por restauração
+- Backups do site (`robocopy`) e do banco (`mysqldump`), com teste de restauração
 
 ## 📁 Estrutura do repositório
 
@@ -70,9 +72,9 @@ flowchart LR
 | [`sql/webhost_lab.sql`](sql/webhost_lab.sql) | Criação do banco `webhost_lab` e da tabela `servicos` |
 | [`docs/comandos_utilizados.md`](docs/comandos_utilizados.md) | Todos os comandos PowerShell e SQL, etapa por etapa |
 
-## 🛠️ Dificuldades e soluções
+## 🛠️ Pontos de atenção e soluções planejadas
 
-| Dificuldade | Solução |
+| Possível problema | Solução |
 | --- | --- |
 | VM sem internet no switch interno | NAT (`New-NetNat`) com gateway no host, só saída |
 | Página padrão do IIS no lugar do site | Parada do Default Web Site e binding por IP e nome |
